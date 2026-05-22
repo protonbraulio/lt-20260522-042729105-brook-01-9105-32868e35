@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "schedule": {
+    "cron": "17 * * * *",
+    "timezone": "UTC"
+  },
+  "publishing": {
+    "maxPostsPerRun": 1,
+    "publishWindowMinutes": 75
+  },
+  "content": {
+    "collections": [
+      {
+        "name": "posts",
+        "directory": "src/content/posts",
+        "dateField": "date",
+        "examplePostPath": "src/content/posts/example-scheduled-post.md"
+      }
+    ]
+  }
+}

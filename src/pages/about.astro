@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const pageTitle = "About This Site";
+const pageDescription = "An overview of the purpose, audience, and publishing standards behind Brook Load Test 01 20260522-042729105.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <article class="prose-container mx-auto max-w-3xl px-4">
+    <header class="mb-12 text-center">
+      <h1>{pageTitle}</h1>
+      <p class="text-xl text-gray-600 dark:text-gray-400">{pageDescription}</p>
+    </header>
+      <section class="mt-10">
+        <h2>What this site covers</h2>
+        <p>Brook Load Test 01 20260522-042729105 exists to publish articles, archives, editorial pages, author information, and supporting publication updates.</p>
+        <p>It is aimed at readers, subscribers, contributors, and visitors reviewing published material.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2>How content is selected</h2>
+        <p>We prefer clear, practical language and content that helps readers understand the site, its topic, and the surrounding context.</p>
+        <p>New pages, revisions, and updates are chosen to keep the site useful even when the brand, team, or business details are still evolving.</p>
+      </section>
+
+      <section class="mt-10">
+        <h2>What appears here over time</h2>
+        <p>Brook Load Test 01 20260522-042729105 is expected to publish articles, archives, editorial pages, author information, and supporting publication updates.</p>
+        <p>The site can cover publish editorial material, organize archives, and support ongoing content discovery.</p>
+        <p>That usually includes articles, archives, author or publication pages, and ongoing editorial updates.</p>
+      </section>
+      <aside class="mt-10 border-l border-gray-300 pl-4 text-gray-600 dark:border-gray-700 dark:text-gray-400">
+        <p>This starter page is generated as a baseline and should be reviewed and customized before being relied on as production legal or business copy.</p>
+      </aside>
+  </article>
+</BaseLayout>

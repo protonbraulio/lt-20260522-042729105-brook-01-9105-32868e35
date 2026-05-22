@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPublishedPosts } from '../lib/content/getPublishedPosts';
+
+// Get all blog posts and sort them by date
+const sortedPosts = await getPublishedPosts('posts', { dateField: 'date' });
+
+// Show up to 5 posts on the frontpage
+const posts = sortedPosts.slice(0, 5).map(post => ({
+  ...post,
+  url: `/posts/${post.id}`,
+  frontmatter: post.data
+}));
+---
+
+<BaseLayout title="Welcome">
+  <div class="max-w-4xl mx-auto">
+    <section class="text-center py-[8vh]" transition:animate="fade">
+      <h1 class="text-7xl mb-8 font-bold">Brook Load Test 01 20260522-042729105</h1>
+      <p class="text-2xl text-muted-foreground max-w-3xl mx-auto mb-14">
+        Real staging load test batch 20260522-042729105 for Brook.
+      </p>
+      <a href="/journal" class="btn-primary btn-lg tracking-wide no-underline hover:no-underline transform transition-all duration-300 hover:scale-105 hover:shadow-[0_3.5rem_5rem_rgba(21,21,21,0.3)] shadow-[0_3rem_4rem_rgba(21,21,21,0.25)] dark:bg-white dark:text-black dark:hover:bg-gray-100">
+        Read the Journal
+      </a>
+    </section>
+
+    <section class="mx-auto" transition:animate="fade">
+      <PostList posts={posts} showImages={false} showExcerpt={false} showSeparators={true} showTags={false}/>
+
+      <div class="text-center mt-24">
+        <a href="/journal" class="text-lg font-medium text-black dark:text-white py-2 px-4 rounded-md inline-block focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 hover:underline">
+          View All Posts <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import { getPublishedPosts } from '../../lib/content/getPublishedPosts';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+// Generate static paths for all posts
+export async function getStaticPaths() {
+
+  // Sortiere Posts nach Datum (neueste zuerst)
+  const sortedPosts = await getPublishedPosts('posts', { dateField: 'date' });
+
+  return sortedPosts.map((entry, index) => {
+    // Bestimme vorherigen und nächsten Post
+    const prevPost = sortedPosts[index - 1]
+      ? {
+          url: `/posts/${sortedPosts[index - 1].id}`,
+          title: sortedPosts[index - 1].data.title
+        }
+      : null;
+
+    const nextPost = sortedPosts[index + 1]
+      ? {
+          url: `/posts/${sortedPosts[index + 1].id}`,
+          title: sortedPosts[index + 1].data.title
+        }
+      : null;
+
+    return {
+      params: { slug: entry.id },
+      props: { entry, prevPost, nextPost },
+    };
+  });
+}
+
+// Get the post and navigation data for this page
+const { entry, prevPost, nextPost } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<PostLayout frontmatter={entry.data} prevPost={prevPost} nextPost={nextPost}>
+  <Content />
+</PostLayout>
